@@ -46,6 +46,7 @@ jobs:
           HERGUN_TOKEN: ${{ secrets.HERGUN_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          ELEVENLABS_KEY: ${{ secrets.ELEVENLABS_KEY }}
           NTFY_KONU: ${{ secrets.NTFY_KONU }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_SAYFA: ${{ secrets.FB_SAYFA }}

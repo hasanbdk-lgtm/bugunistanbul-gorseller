@@ -1,0 +1,21 @@
+# Daily news Reel. Started by the son dakika loop (bulut/calistir.ps1 $Plan) at ~18:35 so the Reel is on the
+# owner's phone by ~19:30 and can be posted at 20:00. Claude picks and verifies the story and builds the slides;
+# the second job voices the video and sends it to the phone (no Facebook/YouTube upload for news Reels yet).
+name: Haber Reels
+on:
+  workflow_dispatch:
+concurrency: { group: haberreels, cancel-in-progress: false }
+jobs:
+  haber:
+    uses: ./.github/workflows/_claude.yml
+    with:
+      is: haberreels
+    secrets: inherit
+  reels:
+    needs: haber
+    uses: ./.github/workflows/_is.yml
+    with:
+      is: reels
+      medya: true
+      sure: 60
+    secrets: inherit
